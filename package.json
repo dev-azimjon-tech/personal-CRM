@@ -1,0 +1,81 @@
+{
+  "name": "personal-crm",
+  "version": "1.0.0",
+  "description": "Private, offline-first Personal CRM for macOS — productivity, goals, tasks, projects, learning, finance, notes, and habits.",
+  "main": "main.js",
+  "author": "Azimjon Sobirov",
+  "license": "MIT",
+  "scripts": {
+    "start": "ELECTRON_RUN_AS_NODE= electron .",
+    "rebuild": "electron-rebuild -f -w better-sqlite3",
+    "test": "ELECTRON_RUN_AS_NODE=1 electron tests/run-tests.js",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --mac",
+    "build:mac": "electron-builder --mac dmg dir"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.8.1",
+    "chart.js": "^4.4.8"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^3.7.2",
+    "electron": "^35.1.5",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.personalcrm.macos",
+    "productName": "Personal CRM",
+    "copyright": "Copyright © 2026 Personal CRM",
+    "afterSign": "scripts/adhoc-sign.js",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets/icons"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "database/**/*",
+      "src/**/*",
+      "assets/**/*",
+      "!tests/**/*",
+      "!scripts/**/*",
+      "!node_modules/chart.js/**/*"
+    ],
+    "asar": true,
+    "asarUnpack": [
+      "**/*.node"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "assets/icons/icon.icns",
+      "artifactName": "${productName}-${version}-${arch}.${ext}",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "darkModeSupport": true,
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false
+    },
+    "dmg": {
+      "title": "Personal CRM",
+      "icon": "assets/icons/icon.icns",
+      "contents": [
+        {
+          "x": 130,
+          "y": 220
+        },
+        {
+          "x": 410,
+          "y": 220,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    }
+  }
+}
